@@ -1,7 +1,7 @@
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
   const fmt = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-  const P = window.PRODUCTS, S = window.STORE, FB = window.FEEDBACKS;
+  const P = window.PRODUCTS, S = window.STORE;
   const stars = '★★★★★';
 
   /* ---------- Filtros / catálogo ---------- */
@@ -9,6 +9,9 @@
     ['all', 'Todos'], ['Anéis', 'Anéis'], ['Colares', 'Colares'], ['Brincos', 'Brincos'],
     ['Pulseiras', 'Pulseiras'], ['prata', 'Prata Inox'], ['dourado', 'Dourado Inox'],
   ];
+  // Foto de cada categoria: [id do produto, posição do recorte]. Todas diferentes entre si.
+  const CAT_IMG = { 'Anéis': [10, '50% 50%'], 'Colares': [8, '50% 50%'], 'Brincos': [1, '50% 50%'],
+    'Pulseiras': [7, '50% 60%'], 'prata': [11, '50% 50%'], 'dourado': [5, '50% 50%'] };
   let current = 'all';
 
   const match = p => current === 'all' || p.categoria === current || p.metal === current;
@@ -17,9 +20,9 @@
     $('#filters').innerHTML = FILTERS.map(([k, l]) =>
       `<button class="chip ${k === current ? 'on' : ''}" data-f="${k}">${l}</button>`).join('');
     $('#catGrid').innerHTML = FILTERS.filter(f => f[0] !== 'all').map(([k, l]) => {
-      const sample = P.find(p => p.categoria === k || p.metal === k);
+      const sample = P.find(p => p.id === CAT_IMG[k][0]);
       return `<div class="cat ${k === current ? 'on' : ''}" data-f="${k}">
-        <div class="ico"><img src="${sample.img}" alt="${l}" loading="lazy"></div><span>${l}</span></div>`;
+        <div class="ico"><img style="object-position:${CAT_IMG[k][1]}" src="${sample.img}" alt="${l}" loading="lazy"></div><span>${l}</span></div>`;
     }).join('');
     document.querySelectorAll('nav a[data-f]').forEach(a => a.classList.toggle('on', a.dataset.f === current));
     const lbl = FILTERS.find(f => f[0] === current)[1];
@@ -127,23 +130,5 @@
   }
   $('#finish').addEventListener('click', e => { if (!cart.length) e.preventDefault(); });
 
-  /* ---------- Feedbacks ---------- */
-  $('#pgrid').innerHTML = FB.map(f => `<div class="pcard"><span class="stars">${stars}</span>
-    <h3>${f.titulo}</h3><p>${f.texto}</p><b>${f.nome}</b></div>`).join('');
-
-  let si = 0;
-  $('#slides').innerHTML = FB.map(f => `<div class="slide"><p>${f.texto}</p>
-    <div class="who"><div class="av">${f.nome[0]}</div><b>${f.nome}</b></div></div>`).join('');
-  $('#dots').innerHTML = FB.map((_, i) => `<i data-i="${i}"></i>`).join('');
-  function show(i) {
-    si = (i + FB.length) % FB.length;
-    document.querySelectorAll('.slide').forEach((s, k) => s.classList.toggle('on', k === si));
-    document.querySelectorAll('#dots i').forEach((d, k) => d.classList.toggle('on', k === si));
-  }
-  $('#prev').onclick = () => show(si - 1);
-  $('#next').onclick = () => show(si + 1);
-  $('#dots').onclick = e => e.target.dataset.i && show(+e.target.dataset.i);
-  setInterval(() => show(si + 1), 7000);
-
-  renderFilters(); renderGrid(); renderCart(); show(0);
+  renderFilters(); renderGrid(); renderCart();
 })();

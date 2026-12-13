@@ -27,15 +27,3 @@ window.PRODUCTS = [
   { id: 11, nome: "Brinco Mini Trevo Aço",                     categoria: "Brincos",   metal: "prata",   preco: 15.00, img: "img/p11.jpg", desc: "Brinco mini trevo em aço." },
   { id: 12, nome: "Colar Ponto de Luz",                        categoria: "Colares",   metal: "prata",   preco: 18.00, img: "img/p12.jpg", desc: "Colar ponto de luz em aço." },
 ];
-
-/* =====================================================================
-   ELOGIOS E FEEDBACKS  —  TEXTOS DE EXEMPLO: troque pelos depoimentos
-   reais das clientes (prints do Instagram/WhatsApp).
-   ===================================================================== */
-window.FEEDBACKS = [
-  { titulo: "Amei as peças!",        texto: "As joias chegaram lindas e muito bem embaladas. Não alergiou e o brilho é lindo!", nome: "Cliente Roque Bijoux" },
-  { titulo: "Atendimento maravilhoso", texto: "Fui muito bem atendida pelo WhatsApp, tirou todas as minhas dúvidas e a entrega foi rápida.", nome: "Cliente Roque Bijoux" },
-  { titulo: "Recomendo!",            texto: "Qualidade ótima e preço justo. Já comprei mais de uma vez e voltarei sempre.", nome: "Cliente Roque Bijoux" },
-  { titulo: "Pele sensível aprova",  texto: "Tenho alergia a bijuteria e nunca tive problema com as peças da Roque Bijoux.", nome: "Cliente Roque Bijoux" },
-  { titulo: "Presente perfeito",     texto: "Comprei de presente e a embalagem estava um charme. A presenteada amou!", nome: "Cliente Roque Bijoux" },
-];
