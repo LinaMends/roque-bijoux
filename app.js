@@ -132,3 +132,17 @@
 
   renderFilters(); renderGrid(); renderCart();
 })();
+
+/* Blocos aparecem suavemente durante a rolagem */
+(function(){
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);(function(t){setTimeout(function(){t.classList.remove('reveal','in');t.style.transitionDelay=''},1200)})(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  function watch(el,i){if(el.dataset.rv)return;el.dataset.rv=1;el.classList.add('reveal');if(i)el.style.transitionDelay=Math.min(i,6)*70+'ms';io.observe(el)}
+  function scan(){
+    document.querySelectorAll('.hero .wrap > *, .benefits, h2.sec, .filters, #filters, .about .wrap > *, .faq details, footer .wrap > *').forEach(function(el){watch(el,0)});
+    document.querySelectorAll('.cat-grid > *, #grid > *, .pgrid > *').forEach(function(el,i){watch(el,i%4)});
+  }
+  scan();
+  var g=document.getElementById('grid');
+  if(g)new MutationObserver(scan).observe(g,{childList:true});
+})();
