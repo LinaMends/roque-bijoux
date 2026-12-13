@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roque Bijoux – Joias em aço inoxidável hipoalergênico</title>
+<meta name="description" content="Roque Bijoux: anéis, colares, brincos e pulseiras em aço inoxidável hipoalergênico. Peça pelo WhatsApp.">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap hbar">
+    <a href="#inicio" class="brand"><img src="img/logo.jpg" alt="Roque Bijoux"><span>Roque Bijoux</span></a>
+    <nav id="nav">
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#catalogo" data-f="Anéis">Anéis</a></li>
+        <li><a href="#catalogo" data-f="Colares">Colares</a></li>
+        <li><a href="#catalogo" data-f="Brincos">Brincos</a></li>
+        <li><a href="#catalogo" data-f="Pulseiras">Pulseiras</a></li>
+        <li><a href="#catalogo" data-f="prata">Prata Inox</a></li>
+        <li><a href="#catalogo" data-f="dourado">Dourado Inox</a></li>
+      </ul>
+    </nav>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="cart-btn" id="openCart" aria-label="Abrir carrinho">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+        <span id="cartTotalTop">R$ 0,00</span><span class="n" id="cartCount">0</span>
+      </button>
+      <button class="burger" id="burger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <small>Joias em aço inoxidável</small>
+        <h1>Brilho que <em>combina</em> com você.</h1>
+        <p>Peças delicadas e marcantes, em aço inox hipoalergênico. Monte seu carrinho e finalize o pedido direto no WhatsApp.</p>
+        <a href="#catalogo" class="btn">Ver catálogo</a>
+        <a href="#depoimentos" class="btn ghost">Quem comprou, ama</a>
+      </div>
+      <div class="collage">
+        <img src="img/p08.jpg" alt="Colar estrela dourado">
+        <img src="img/p05.jpg" alt="Bracelete flor dourado">
+        <img src="img/p12.jpg" alt="Colar ponto de luz">
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFÍCIOS -->
+  <section class="benefits">
+    <div class="wrap">
+      <div class="benefit">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><circle cx="24" cy="24" r="19"/><path d="M24 12v13l8 5"/></svg>
+        Aço inoxidável<br>hipoalergênico
+      </div>
+      <div class="benefit">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><path d="M8 40l4-12L34 6l8 8-22 22z"/><path d="M28 12l8 8"/></svg>
+        Pedido finalizado<br>direto no WhatsApp
+      </div>
+      <div class="benefit">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><path d="M4 12h28v22H4z"/><path d="M32 18h8l4 8v8H32"/><circle cx="14" cy="36" r="4" fill="#e63e5f"/><circle cx="36" cy="36" r="4" fill="#e63e5f"/></svg>
+        Entregas combinadas<br>com a vendedora
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIAS -->
+  <section class="cats">
+    <div class="wrap">
+      <h2 class="sec">Compre por <span>categoria</span></h2>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO -->
+  <section class="catalog" id="catalogo">
+    <div class="wrap">
+      <h2 class="sec" id="catTitle">Nosso <span>catálogo</span></h2>
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- ELOGIOS E FEEDBACKS (estilo Ame) -->
+  <section class="praise" id="elogios">
+    <div class="wrap">
+      <h2 class="sec">Elogios e <span>feedbacks</span></h2>
+      <div class="pgrid" id="pgrid"></div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS (estilo Berlu) -->
+  <section class="testi" id="depoimentos">
+    <div class="wrap">
+      <h2 class="sec">Depoimentos reais de quem comprou conosco...</h2>
+      <div class="slider" id="slider">
+        <button class="arrow l" id="prev" aria-label="Anterior">‹</button>
+        <div id="slides"></div>
+        <button class="arrow r" id="next" aria-label="Próximo">›</button>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="about">
+    <div class="wrap">
+      <img src="img/p09.jpg" alt="Brincos folha dourada Roque Bijoux">
+      <div>
+        <p>A joia certa realça a sua essência. A Roque Bijoux nasceu para levar até você peças bonitas, de qualidade e que cuidam da sua pele.</p>
+        <p>Trabalhamos com joias em aço inoxidável hipoalergênico, oferecendo uma experiência de compra próxima e atenciosa, do carrinho ao WhatsApp.</p>
+        <p><b>Modelos oferecidos</b></p>
+        <p>Anéis, colares, brincos e pulseiras, em versões prata e dourado inox: de peças delicadas para o dia a dia a modelos marcantes para brilhar nas ocasiões especiais.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <div class="wrap">
+      <h2 class="sec">Tire suas dúvidas:</h2>
+      <details><summary>Quais as formas de pagamento?</summary><p>As formas de pagamento são combinadas diretamente com a vendedora no WhatsApp, ao finalizar o seu pedido.</p></details>
+      <details><summary>Como é feito o envio?</summary><p>Depois de finalizar o pedido no WhatsApp, a vendedora combina com você a melhor forma de envio ou entrega para a sua região.</p></details>
+      <details><summary>Qual o prazo de entrega?</summary><p>O prazo depende da sua localização e da forma de envio escolhida. A vendedora informa tudo na conversa do WhatsApp.</p></details>
+      <details><summary>Como descubro o tamanho do meu anel?</summary><p>Nossos anéis são ajustáveis, mas se tiver qualquer dúvida de medida, é só chamar no WhatsApp que ajudamos você.</p></details>
+      <details><summary>Sobre o material</summary><p>Nossas joias são em aço inoxidável hipoalergênico, indicado para peles sensíveis, e resistente ao uso diário.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="flogo"><img src="img/logo.jpg" alt="Roque Bijoux"><span>Roque Bijoux</span></div>
+    <p>Roque Bijoux traz joias em aço inoxidável hipoalergênico que unem estilo e cuidado com a sua pele. 📍 Queimados – RJ</p>
+    <div class="social">
+      <a href="https://www.instagram.com/roquebijoux/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></a>
+      <a href="#" class="waLink" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.5z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1.2-1.5-2-1-1 .7c-.9-.4-1.9-1.4-2.3-2.3l.7-1-1-2z" fill="#fff"/></svg></a>
+    </div>
+  </div>
+  <p class="copy">© 2026 Roque Bijoux. Todos os direitos reservados.</p>
+</footer>
+
+<a class="wa-float waLink" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.5z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1.2-1.5-2-1-1 .7c-.9-.4-1.9-1.4-2.3-2.3l.7-1-1-2z" fill="#fff"/></svg>
+</a>
+
+<!-- CARRINHO -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Carrinho">
+  <div class="dh"><span>Seu carrinho</span><button id="closeCart" aria-label="Fechar">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="df">
+    <div class="tot"><span>Total</span><span id="cartTotal">R$ 0,00</span></div>
+    <a class="finish" id="finish" aria-disabled="true" target="_blank" rel="noopener">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.5z"/></svg>
+      Finalizar pedido no WhatsApp
+    </a>
+    <p class="note">Você será direcionada(o) ao WhatsApp da vendedora com o resumo do pedido.</p>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
